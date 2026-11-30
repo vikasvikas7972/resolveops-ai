@@ -1,0 +1,11 @@
+{
+  "name": "resolveops-ai",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix apps/web run build",
+    "dev": "npm --prefix apps/web run dev"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
