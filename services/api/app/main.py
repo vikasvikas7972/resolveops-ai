@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from services.api.app.config import CORS_ORIGINS, SEED_DEMO_USERS
 from services.api.app.database import SessionLocal
 from services.api.app.routes.auth import router as auth_router
+from services.api.app.routes.chat import router as chat_router
 from services.api.app.routes.knowledge import router as knowledge_router
 from services.api.app.seed import seed_demo_users
 from sqlalchemy.exc import SQLAlchemyError
@@ -30,6 +31,7 @@ app.add_middleware(
 )
 app.include_router(auth_router)
 app.include_router(knowledge_router)
+app.include_router(chat_router)
 
 
 @app.exception_handler(SQLAlchemyError)

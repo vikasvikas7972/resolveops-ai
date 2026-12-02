@@ -21,6 +21,8 @@ export default function AdminShell({
         <nav className="mt-9 flex gap-5 text-sm md:flex-col">
           <Link className="rounded-lg px-3 py-2 hover:bg-white/10" href="/admin/kb">Knowledge base</Link>
           <Link className="rounded-lg px-3 py-2 hover:bg-white/10" href="/admin/ingest">Upload SOP</Link>
+          <Link className="rounded-lg px-3 py-2 hover:bg-white/10" href="/workspace">Workspace</Link>
+          <Link className="rounded-lg px-3 py-2 hover:bg-white/10" href="/chat">Troubleshoot</Link>
           <button className="text-left rounded-lg px-3 py-2 hover:bg-white/10" onClick={signOut} type="button">
             Sign out
           </button>

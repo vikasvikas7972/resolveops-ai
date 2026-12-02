@@ -28,7 +28,7 @@ export default function LoginPage() {
       }
       const result: { access_token: string } = await response.json();
       window.localStorage.setItem("resolveops_access_token", result.access_token);
-      router.push("/admin/kb");
+      router.push("/workspace");
     } catch {
       setError("Could not reach the ResolveOps API. Check that the service is running.");
     } finally {

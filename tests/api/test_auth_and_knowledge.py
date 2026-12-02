@@ -81,7 +81,7 @@ def test_t1_valid_upload_returns_201_and_validated_status(client: TestClient) ->
 
 def test_t2_rejects_invalid_file_and_missing_version(client: TestClient) -> None:
     token = login(client, "lead@acme.demo", "DemoLead123!")
-    invalid_file = upload(client, token, "notes.txt", b"plain text")
+    invalid_file = upload(client, token, "notes.exe", b"plain text")
     assert invalid_file.status_code == 400
     missing_version = client.post(
         "/admin/knowledge",
@@ -109,14 +109,15 @@ def test_t4_l1_forbidden_and_other_tenant_sees_no_rows(client: TestClient) -> No
     assert denied.status_code == 403
 
     beta_token = login(client, "lead@beta.demo", "DemoBeta123!")
-    beta_rows = client.get(
-        "/admin/knowledge", headers={"Authorization": f"Bearer {beta_token}"}
-    )
+    beta_rows = client.get("/admin/knowledge", headers={"Authorization": f"Bearer {beta_token}"})
     assert beta_rows.status_code == 200
     assert beta_rows.json() == []
-    assert client.get(
-        "/admin/knowledge", headers={"Authorization": f"Bearer {l1_token}"}
-    ).json()[0]["org_id"] == "org_alpha"
+    assert (
+        client.get("/admin/knowledge", headers={"Authorization": f"Bearer {l1_token}"}).json()[0][
+            "org_id"
+        ]
+        == "org_alpha"
+    )
 
 
 def test_t5_duplicate_sha256_returns_409(client: TestClient) -> None:

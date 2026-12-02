@@ -24,7 +24,7 @@ export default function IngestPage() {
     }
     if (!file) {
       setState("error");
-      setMessage("Choose a PDF or DOCX file.");
+      setMessage("Choose a PDF, DOCX, or text file.");
       return;
     }
     const body = new FormData();
@@ -65,12 +65,12 @@ export default function IngestPage() {
   return (
     <AdminShell title="Upload approved SOP">
       <section className="max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <p className="text-sm text-slate-600">PDF or DOCX only. Maximum size: 25 MB. Identical content is deduplicated per organization.</p>
+        <p className="text-sm text-slate-600">PDF, DOCX, or text files only. Maximum size: 25 MB. Identical content is deduplicated per organization.</p>
         <form className="mt-6 space-y-5" onSubmit={submit}>
           <label className="block text-sm font-medium">
             SOP document
             <input
-              accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              accept=".pdf,.docx,.txt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               className="mt-2 block w-full rounded-lg border border-slate-300 p-3"
               onChange={(event) => setFile(event.target.files?.[0] ?? null)}
               required

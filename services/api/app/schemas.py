@@ -23,3 +23,22 @@ class KnowledgeDocumentResponse(BaseModel):
     version_tag: str
     status: str
     created_at: datetime
+
+
+class ChatTurnRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=4000)
+
+
+class CitationResponse(BaseModel):
+    doc_id: str
+    title: str
+    version_tag: str
+    section: str
+    snippet: str
+    score: float
+
+
+class ChatTurnResponse(BaseModel):
+    answer: str
+    insufficient_evidence: bool
+    citations: list[CitationResponse]
